@@ -1,22 +1,45 @@
-# RCR Innovative Labs ETS APS
-
-Sito ufficiale di RCR Innovative Labs ETS APS, pronto per Cloudflare Workers.
-
-## Funzioni
-
-- presentazione dell’associazione, attività e curriculum;
-- archivio pubblico dei lavori con carosello orizzontale;
-- pagina dedicata per ogni progetto;
-- area Admin protetta da credenziali;
-- caricamento ed eliminazione di fotografie, video e PDF;
-- aggiornamento automatico della Home dopo ogni modifica.
-
-## Servizi Cloudflare richiesti
-
-- un database D1 associato alla variabile `DB`;
-- un bucket R2 associato alla variabile `BUCKET`;
-- i segreti `ADMIN_USERNAME` e `ADMIN_PASSWORD`.
-
-Il file `wrangler.jsonc` contiene la configurazione di pubblicazione. Prima della
-prima distribuzione va sostituito `INSERIRE_ID_DATABASE_CLOUDFLARE` con l’ID del
-database D1 creato nell’account Cloudflare.
+{
+  "name": "rcr-innovative-labs",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "install:ci": "npm ci",
+    "dev": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vite",
+    "build": "vinext build",
+    "deploy": "npm run build && wrangler deploy",
+    "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
+    "test": "npm run build && node --test tests/rendered-html.test.mjs",
+    "validate:artifact": "node --input-type=module -e \"import('./dist/server/index.js').then(m=>{if(typeof m.default?.fetch!=='function')process.exit(1)})\"",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.2",
+    "next": "16.2.6",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.37.1",
+    "@tailwindcss/postcss": "4.2.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-rsc": "0.5.26",
+    "drizzle-kit": "0.31.10",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.2.6",
+    "react-server-dom-webpack": "19.2.6",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3",
+    "vinext": "0.0.50",
+    "vite": "8.0.13",
+    "wrangler": "4.92.0"
+  },
+  "type": "module",
+  "displayName": "RCR Innovative Labs ETS APS"
+}

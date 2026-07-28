@@ -1,7 +1,4 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
-  /* config options here */
-};
-
-export default nextConfig;
+audit=false
+fund=false
+update-notifier=false
+cache=.sites-runtime/npm-cache
